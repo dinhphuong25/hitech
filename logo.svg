@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 44 44" fill="none">
+  <defs>
+    <linearGradient id="htaBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#090F1D" />
+    </linearGradient>
+    <linearGradient id="htaStroke" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="43" height="43" rx="11.5" fill="url(#htaBg)" stroke="url(#htaStroke)" />
+  <!-- Left full stem of H -->
+  <rect x="11.5" y="11" width="4.5" height="22" rx="2.25" fill="#FFFFFF" />
+  <!-- Horizontal bridge + right stem forming H + i ("Hi") -->
+  <path d="M13.75 19.75H30.25C31.4926 19.75 32.5 20.7574 32.5 22V30.75C32.5 31.9926 31.4926 33 30.25 33C29.0074 33 28 31.9926 28 30.75V24.25H13.75C12.5074 24.25 11.5 23.2426 11.5 22C11.5 20.7574 12.5074 19.75 13.75 19.75Z" fill="#FFFFFF" />
+  <!-- Detached upper-right node completing H silhouette & dot of i -->
+  <rect x="28" y="11" width="4.5" height="4.5" rx="2.25" fill="#FFFFFF" />
+</svg>

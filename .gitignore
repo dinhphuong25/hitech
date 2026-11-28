@@ -6,7 +6,12 @@ Desktop.ini
 .vscode/
 .idea/
 
-# Python bytecode (from local skill scripts)
+# Internal AI skills, design-system docs & unminified local source
+.agents/
+design-system/
+.local-src/
+
+# Python bytecode
 __pycache__/
 *.py[cod]
 
@@ -14,4 +19,3 @@ __pycache__/
 .env
 .env.*
 node_modules/
-dist/

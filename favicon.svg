@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="11" fill="#0F172A" />
+  <!-- Left full stem of H -->
+  <rect x="11.5" y="11" width="4.5" height="22" rx="2.25" fill="#FFFFFF" />
+  <!-- Horizontal bridge + right stem forming H + i ("Hi") -->
+  <path d="M11.5 22C11.5 20.7574 12.5074 19.75 13.75 19.75H30.25C31.4926 19.75 32.5 20.7574 32.5 22V30.75C32.5 31.9926 31.4926 33 30.25 33C29.0074 33 28 31.9926 28 30.75V24.25H16V22H11.5Z" fill="#FFFFFF" />
+  <!-- Detached upper-right node completing H silhouette & dot of i -->
+  <rect x="28" y="11" width="4.5" height="4.5" rx="2.25" fill="#FFFFFF" />
+</svg>
