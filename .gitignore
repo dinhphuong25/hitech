@@ -1,0 +1,17 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Python bytecode (from local skill scripts)
+__pycache__/
+*.py[cod]
+
+# Environment & build artifacts
+.env
+.env.*
+node_modules/
+dist/
