@@ -1,6 +1,6 @@
-# Hi Tech — Coming Soon
+# Hi Tech
 
-Trang chuẩn bị ra mắt chính thức của hệ sinh thái số **Hi Tech** — phục vụ giải trí, học tập và tiện ích trực tuyến.
+Hệ sinh thái số cho giải trí, học tập và tiện ích trực tuyến.
 
 ## Hệ sinh thái đang hoạt động
 
