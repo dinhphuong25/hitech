@@ -1,4 +1,4 @@
-# Hi Tech
+# Hi One
 
 Hệ sinh thái số cho giải trí, học tập và tiện ích trực tuyến.
 
@@ -11,4 +11,4 @@ Hệ sinh thái số cho giải trí, học tập và tiện ích trực tuyến
 
 ---
 
-© 2026 **Hi Tech** · Thành lập và phát triển bởi [Kim Đình Phương](https://dinhphuong.dev)
+© 2026 **Hi One** · Thành lập và phát triển bởi [Kim Đình Phương](https://dinhphuong.dev)
