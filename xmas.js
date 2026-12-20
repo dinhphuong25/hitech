@@ -1,85 +1,15 @@
-/* Christmas decorations: snowfall + snow caps sticking to the card edges. */
+/* Christmas decorations: snowfall + snow drift at the bottom. */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- Snow caps (snow "sticking" to edges) ---- */
   function rand(seed) {
     var s = seed;
     return function () {
       s = (s * 9301 + 49297) % 233280;
       return s / 233280;
     };
-  }
-
-  // Builds a lumpy snow band: lumps above baseline b, flat-ish underside with drips.
-  function snowPath(W, b, opt, r) {
-    var inset = opt.inset, x0 = inset, x1 = W - inset;
-    var d = "M" + x0 + " " + (b + 2);
-    d += " Q" + (x0 - 3) + " " + (b - opt.lump * 0.4) + " " + (x0 + 5) + " " + (b - opt.lump * 0.55);
-    var x = x0 + 5;
-    while (x < x1 - 12) {
-      var step = opt.step * (0.7 + r() * 0.7);
-      var nx = Math.min(x + step, x1 - 6);
-      var peak = b - opt.lump * (0.65 + r() * 0.45);
-      var valley = b - opt.lump * (0.35 + r() * 0.25);
-      d += " Q" + ((x + nx) / 2).toFixed(1) + " " + (peak - opt.lump * 0.5).toFixed(1) + " " + nx.toFixed(1) + " " + valley.toFixed(1);
-      x = nx;
-    }
-    d += " Q" + (x1 + 3) + " " + (b - opt.lump * 0.3) + " " + x1 + " " + (b + 2);
-    // underside going back left, with drips
-    var under = b + opt.under;
-    d += " L" + (x1 - 2) + " " + under;
-    var cx = x1 - 2;
-    while (cx > x0 + 14) {
-      var gap = opt.dripGap * (0.6 + r() * 0.9);
-      var dx = cx - gap;
-      if (dx < x0 + 10) break;
-      if (r() < opt.dripChance) {
-        var len = opt.drip * (0.4 + r() * 0.8);
-        var wd = 3 + r() * 3;
-        d += " L" + (dx + wd).toFixed(1) + " " + under;
-        d += " Q" + (dx + wd * 0.6).toFixed(1) + " " + (under + len).toFixed(1) + " " + dx.toFixed(1) + " " + (under + len).toFixed(1);
-        d += " Q" + (dx - wd * 0.6).toFixed(1) + " " + (under + len).toFixed(1) + " " + (dx - wd).toFixed(1) + " " + under;
-      } else {
-        d += " L" + dx.toFixed(1) + " " + (under + (r() * 1.6 - 0.4)).toFixed(1);
-      }
-      cx = dx;
-    }
-    d += " L" + (x0 + 2) + " " + under + " Z";
-    return d;
-  }
-
-  function attachCap(host, cls, opt, seed) {
-    var cap = document.createElement("div");
-    cap.className = "snow-cap " + cls;
-    cap.setAttribute("aria-hidden", "true");
-    var svg = document.createElementNS(NS, "svg");
-    var path = document.createElementNS(NS, "path");
-    svg.appendChild(path);
-    cap.appendChild(svg);
-    host.appendChild(cap);
-    function draw() {
-      var W = Math.max(40, Math.round(cap.getBoundingClientRect().width));
-      var Hh = opt.height;
-      svg.setAttribute("viewBox", "0 0 " + W + " " + Hh);
-      svg.setAttribute("width", W);
-      svg.setAttribute("height", Hh);
-      path.setAttribute("d", snowPath(W, opt.base, opt, rand(seed)));
-    }
-    draw();
-    if (window.ResizeObserver) new ResizeObserver(draw).observe(cap);
-    else window.addEventListener("resize", draw);
-  }
-
-  var shell = document.querySelector(".popup-float-shell");
-  if (shell) {
-    attachCap(shell, "snow-cap--card", { height: 48, base: 22, lump: 15, step: 34, under: 8, drip: 16, dripGap: 40, dripChance: 0.65, inset: 14 }, 7);
-  }
-  var tiles = document.querySelectorAll(".mini-project-card .bento-inner");
-  for (var i = 0; i < tiles.length; i++) {
-    attachCap(tiles[i], "snow-cap--tile", { height: 12, base: 7, lump: 6, step: 20, under: 2.5, drip: 0, dripGap: 30, dripChance: 0, inset: 8 }, 11 + i * 13);
   }
   /* Snow drift along the bottom of the page */
   var ground = document.createElement("div");
