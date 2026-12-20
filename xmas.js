@@ -1,45 +1,6 @@
-/* Christmas decorations: light snowfall + string lights. */
+/* Christmas decorations: light snowfall. */
 (function () {
   "use strict";
-
-  /* ---- String lights on the card ---- */
-  var shell = document.querySelector(".popup-float-shell");
-  if (shell) {
-    var NS = "http://www.w3.org/2000/svg";
-    var wrap = document.createElement("div");
-    wrap.className = "xmas-lights";
-    wrap.setAttribute("aria-hidden", "true");
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 1000 30");
-    svg.setAttribute("preserveAspectRatio", "none");
-    var wire = document.createElementNS(NS, "path");
-    wire.setAttribute("class", "wire");
-    var segs = 4, d = "M0 4", w = 1000 / segs;
-    for (var s = 0; s < segs; s++) {
-      d += " Q" + (w * s + w / 2) + " 22 " + (w * (s + 1)) + " 4";
-    }
-    wire.setAttribute("d", d);
-    wire.setAttribute("vector-effect", "non-scaling-stroke");
-    svg.appendChild(wire);
-    wrap.appendChild(svg);
-    var colors = ["#EF4444", "#F59E0B", "#22C55E", "#3B82F6"];
-    var perSeg = 4, idx = 0;
-    for (var k = 0; k < segs; k++) {
-      for (var j = 1; j <= perSeg; j++) {
-        var tt = j / (perSeg + 1);
-        var xPct = ((w * k + w * tt) / 1000) * 100;
-        var yFrac = ((1 - tt) * (1 - tt) * 4 + 2 * (1 - tt) * tt * 22 + tt * tt * 4) / 30;
-        var bulb = document.createElement("span");
-        bulb.className = "bulb";
-        bulb.style.left = xPct.toFixed(2) + "%";
-        bulb.style.top = (yFrac * 100).toFixed(2) + "%";
-        bulb.style.setProperty("--c", colors[idx % colors.length]);
-        wrap.appendChild(bulb);
-        idx++;
-      }
-    }
-    shell.appendChild(wrap);
-  }
 
   /* ---- Snowfall ---- */
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
